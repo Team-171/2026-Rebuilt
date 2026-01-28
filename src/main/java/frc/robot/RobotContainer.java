@@ -4,17 +4,22 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.Constants.*;
+import edu.wpi.first.wpilibj2.command.RunCommand;
+import frc.robot.Constants.OIConstants;
 import frc.robot.autos.Autos;
+import frc.robot.subsystems.DriveSubsystem;
 
 public class RobotContainer {
-  private SendableChooser<Command> autoChooser;
+  private final SendableChooser<Command> autoChooser;
   XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
-  XboxController m_operatorController = new XboxController(OIConstants.kOperatorControllerPort);
+  // XboxController m_operatorController = new XboxController(OIConstants.kOperatorControllerPort);
+
+  private DriveSubsystem m_driveSubsystem = new DriveSubsystem();
 
   public RobotContainer() {
     autoChooser = Autos.buildChooser();
@@ -22,10 +27,23 @@ public class RobotContainer {
 
     configureBindings();
 
-    
+    m_driveSubsystem.setDefaultCommand(
+        // The left stick controls translation of the robot.
+        // Turning is controlled by the X axis of the right stick.
+        new RunCommand(
+            () -> m_driveSubsystem.drive(
+                -(MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband))
+                    * Math.abs((MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband))),
+                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband)
+                    * Math.abs((MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband))),
+                -MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband)
+                    * Math.abs((MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kRotationDeadband))),
+                false),
+            m_driveSubsystem));
   }
 
-  private void configureBindings() {}
+  private void configureBindings() {
+  }
 
   public Command getAutonomousCommand() {
     return autoChooser.getSelected();
