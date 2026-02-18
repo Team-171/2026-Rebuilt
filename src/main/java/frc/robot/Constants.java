@@ -25,9 +25,9 @@ public class Constants {
     public static final double kRotationalSlewRate = 2.0; // percent per second (1 = 100%)
 
     // Chassis configuration
-    public static final double kTrackWidth = Units.inchesToMeters(26); // TODO
+    public static final double kTrackWidth = Units.inchesToMeters(22.5);
     // Distance between centers of right and left wheels on robot
-    public static final double kWheelBase = Units.inchesToMeters(26.5); // TODO
+    public static final double kWheelBase = Units.inchesToMeters(25.5);
     // Distance between front and back wheels on robot
 
     public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics(
@@ -42,18 +42,18 @@ public class Constants {
     public static final double kBackLeftChassisAngularOffset = Math.PI;
     public static final double kBackRightChassisAngularOffset = Math.PI / 2;
 
-    // SPARK MAX CAN IDs TODO
-    public static final int kFrontLeftDrivingCanId = 12;
-    public static final int kRearLeftDrivingCanId = 11;
-    public static final int kFrontRightDrivingCanId = 13;
-    public static final int kRearRightDrivingCanId = 10;
+    // SPARK MAX CAN IDs
+    public static final int kFrontLeftDrivingCanId = 10;
+    public static final int kRearLeftDrivingCanId = 13;
+    public static final int kFrontRightDrivingCanId = 12;
+    public static final int kRearRightDrivingCanId = 11;
 
-    public static final int kFrontLeftTurningCanId = 22;
-    public static final int kRearLeftTurningCanId = 21;
-    public static final int kFrontRightTurningCanId = 23;
-    public static final int kRearRightTurningCanId = 20;
+    public static final int kFrontLeftTurningCanId = 23;
+    public static final int kRearLeftTurningCanId = 20;
+    public static final int kFrontRightTurningCanId = 22;
+    public static final int kRearRightTurningCanId = 21;
 
-    public static final boolean kGyroReversed = true;
+    public static final boolean kGyroReversed = false;
 
     public static final double kXDiffCoordP = 0.04;
     public static final double kXDiffCoordI = 0;

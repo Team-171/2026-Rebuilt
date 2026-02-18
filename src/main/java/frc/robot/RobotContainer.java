@@ -38,7 +38,7 @@ public class RobotContainer {
                     * Math.abs((MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband))),
                 -MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband)
                     * Math.abs((MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kRotationDeadband))),
-                false),
+                true),
             m_driveSubsystem));
   }
 
